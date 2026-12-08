@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecliptic</title>
+<meta name="description" content="Every known asteroid and comet in the Solar System, 1.6 million objects moving live along their orbits. Data from NASA/JPL, refreshed weekly.">
+<meta name="theme-color" content="#0b0e15">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecliptic: 1.6 million asteroids and comets. One test so far.">
+<meta property="og:description" content="Every known asteroid and comet in the Solar System, moving live along its orbit. Data from NASA/JPL, refreshed weekly.">
+<meta property="og:image" content="https://julesaitools.github.io/ecliptic/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://julesaitools.github.io/ecliptic/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/meta.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/ecliptic.css">
+</head>
+<body>
+<canvas id="sky" aria-label="Map of every known asteroid and comet orbiting the Sun" role="img"></canvas>
+<svg id="leaders" aria-hidden="true"></svg>
+<div id="labels" aria-hidden="true"></div>
+<div id="notes"></div>
+
+<header class="masthead">
+  <a class="wordmark" href="./" aria-label="Ecliptic, home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.5" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-18 12 12)"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/><circle cx="21.1" cy="9" r="1.15" fill="var(--pha)"/></svg>
+    <span>Ecliptic</span>
+  </a>
+  <h1 id="headline"><span id="total">1,602,345</span> asteroids and comets. <em>One test so far.</em></h1>
+  <p id="deck" class="deck">Every object in NASA’s catalogue of small bodies, each moving along its own orbit around the Sun.</p>
+  <div class="progress" id="progress" role="progressbar" aria-label="Loading orbits" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  <p class="status" id="status" aria-live="polite">Loading orbits…</p>
+</header>
+
+<nav class="chapters" id="chapters" aria-label="Story">
+  <button type="button" data-chapter="crowd" class="begin">Begin the story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <ol>
+    <li><button type="button" data-chapter="crowd">The crowd</button></li>
+    <li><button type="button" data-chapter="neighbours">The neighbours</button></li>
+    <li><button type="button" data-chapter="test">The one test</button></li>
+    <li><button type="button" data-chapter="explore">Explore</button></li>
+  </ol>
+</nav>
+
+<aside class="key" id="key" aria-label="Populations">
+  <button type="button" class="key-toggle" id="keyToggle" aria-expanded="false" aria-controls="keyList">Key</button>
+  <div class="key-body" id="keyList">
+    <h2>Populations <span>click to show or hide</span></h2>
+    <ul id="classes"></ul>
+    <p class="key-note" id="keyNote"></p>
+  </div>
+</aside>
+
+<div class="search" role="search">
+  <label for="q" class="visually-hidden">Find an asteroid or comet</label>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.3"/></svg>
+  <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Find Apophis, Bennu, Halley…" aria-controls="results" aria-expanded="false" aria-autocomplete="list" role="combobox">
+  <kbd>/</kbd>
+  <ul id="results" role="listbox" hidden></ul>
+</div>
+
+<section class="card" id="card" hidden aria-live="polite" aria-labelledby="cardTitle">
+  <header>
+    <h2 id="cardTitle"></h2>
+    <p id="cardSub"></p>
+    <button type="button" class="icon close" id="cardClose" aria-label="Close details"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  </header>
+  <p class="flag" id="cardFlag" hidden>Potentially hazardous asteroid</p>
+  <dl id="cardFacts"></dl>
+  <div class="card-actions">
+    <button type="button" id="cardFollow">Follow</button>
+    <a id="cardLink" href="#" target="_blank" rel="noopener">JPL record <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+  </div>
+</section>
+
+<footer class="timebar" id="timebar">
+  <button type="button" class="icon play" id="play" aria-label="Pause time" aria-pressed="true">
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8.5-5z" fill="currentColor"/></svg>
+  </button>
+  <output id="date" class="date" for="scrub">8 Dec 2026</output>
+  <div class="scrub">
+    <label for="scrub" class="visually-hidden">Date</label>
+    <input id="scrub" type="range" min="0" max="1000" step="1" value="500">
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+  <div class="segmented" role="radiogroup" aria-label="Speed" id="speed">
+    <button type="button" role="radio" data-speed="1" aria-checked="false">Day</button>
+    <button type="button" role="radio" data-speed="7" aria-checked="true">Week</button>
+    <button type="button" role="radio" data-speed="30.44" aria-checked="false">Month</button>
+    <button type="button" role="radio" data-speed="365.25" aria-checked="false">Year</button>
+    <span class="unit">per second</span>
+  </div>
+  <button type="button" class="text" id="today">Today</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="text" id="scale" aria-pressed="false" title="Compress distances so the outer Solar System fits">True scale</button>
+  <div class="share">
+    <button type="button" class="text" id="shareBtn" aria-expanded="false" aria-controls="shareMenu">Share</button>
+    <div class="menu" id="shareMenu" hidden>
+      <button type="button" id="copyLink">Copy link to this view</button>
+      <button type="button" id="saveImage">Download image</button>
+    </div>
+  </div>
+  <button type="button" class="text" id="aboutBtn" aria-expanded="false" aria-controls="about">About</button>
+</footer>
+
+<section class="about" id="about" hidden aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About Ecliptic</h2>
+  <p>Ecliptic draws every asteroid and comet in the <a href="https://ssd.jpl.nasa.gov/tools/sbdb_query.html" target="_blank" rel="noopener">NASA/JPL Small-Body Database</a> that has a closed orbit. Each point is propagated on your graphics card along its own two-body Kepler orbit, so positions are right for display but are not a substitute for JPL’s precise ephemerides, and nothing here is an impact prediction. For that, see <a href="https://cneos.jpl.nasa.gov/sentry/" target="_blank" rel="noopener">CNEOS Sentry</a> and <a href="https://neo.ssa.esa.int/" target="_blank" rel="noopener">ESA’s NEO Coordination Centre</a>.</p>
+  <p id="aboutData"></p>
+  <p>Hildas are grouped here by orbit (semi-major axis 3.7–4.2 AU, eccentricity under 0.3, inclination under 20°). All other groups follow JPL’s orbit classes and near-Earth and hazardous flags.</p>
+  <button type="button" class="text" id="aboutClose">Close</button>
+</section>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript><p class="fallback">Ecliptic needs JavaScript and WebGL2 to draw 1.6 million orbits.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
