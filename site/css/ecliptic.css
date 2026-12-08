@@ -261,6 +261,7 @@ h1 .hl-pha { color: var(--pha); }
 #leaders circle.ring { fill: none; stroke: var(--paper); stroke-width: 1.2; }
 #leaders .g { transition: opacity 0.6s var(--ease-out); }
 #leaders .g.hide { opacity: 0; }
+.key-open #notes, .key-open #leaders { opacity: 0; transition: opacity 0.3s var(--ease-out); }
 .plabel { position: absolute; left: 0; top: 0; font: 500 11.5px/1 var(--sans); color: var(--paper); white-space: nowrap; letter-spacing: 0.02em; background: var(--ink); padding: 2px 4px 3px; border-radius: 1px; }
 .plabel.sel { color: var(--paper); font-weight: 600; font-size: 13px; }
 .plabel.minor { color: var(--paper-2); }

@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T15:30:00Z",
+  "title": "Design System: Ecliptic",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(16.4% 0.016 267)",
+        "tonalRamp": [
+          "#080b12",
+          "#22252c",
+          "#3f4248",
+          "#5f6166",
+          "#818285",
+          "#a4a5a6",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "canonical": "oklch(20.1% 0.025 267)",
+        "tonalRamp": [
+          "#070b15",
+          "#202530",
+          "#3e424c",
+          "#5e6169",
+          "#808288",
+          "#a4a5a8",
+          "#c8c9cc",
+          "#edeef1"
+        ]
+      },
+      "paper": {
+        "role": "primary",
+        "displayName": "Newsprint Paper",
+        "canonical": "oklch(93.2% 0.013 87)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#62615f",
+          "#84827e",
+          "#a7a59f",
+          "#ccc9c1",
+          "#f2eee5"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "oklch(75.7% 0.020 266)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6168",
+          "#7e828c",
+          "#9fa5b1",
+          "#c4c9d5",
+          "#eaeef8"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Third Ink",
+        "canonical": "oklch(65.6% 0.024 266)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4249",
+          "#5c616c",
+          "#7c8290",
+          "#9fa5b3",
+          "#c4c9d5",
+          "#eaeef7"
+        ]
+      },
+      "neo": {
+        "role": "secondary",
+        "displayName": "Near-Earth Amber",
+        "canonical": "oklch(78.7% 0.147 73)",
+        "tonalRamp": [
+          "#110a03",
+          "#2c2318",
+          "#533e22",
+          "#7c5a2b",
+          "#a87832",
+          "#d69738",
+          "#feba5c",
+          "#ffe49b"
+        ]
+      },
+      "pha": {
+        "role": "secondary",
+        "displayName": "Hazard Vermilion",
+        "canonical": "oklch(68.4% 0.207 34)",
+        "tonalRamp": [
+          "#160604",
+          "#40160d",
+          "#6f2718",
+          "#a33a23",
+          "#d94d2e",
+          "#ff6d4b",
+          "#ffa083",
+          "#ffd1ba"
+        ]
+      },
+      "data-main-belt": {
+        "role": "tertiary",
+        "displayName": "Belt Newsprint",
+        "canonical": "oklch(91.7% 0.020 88)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#434240",
+          "#63615d",
+          "#85827c",
+          "#a9a59c",
+          "#cec9bd",
+          "#f4eee1"
+        ]
+      },
+      "data-mars-crosser": {
+        "role": "tertiary",
+        "displayName": "Mars Sand",
+        "canonical": "oklch(83.4% 0.048 81)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272521",
+          "#46413a",
+          "#686054",
+          "#8c816e",
+          "#b2a38a",
+          "#d9c7a7",
+          "#fcecd2"
+        ]
+      },
+      "data-hilda": {
+        "role": "tertiary",
+        "displayName": "Hilda Slate Blue",
+        "canonical": "oklch(78.4% 0.062 243)",
+        "tonalRamp": [
+          "#080c0f",
+          "#21262a",
+          "#38444d",
+          "#516473",
+          "#6c869b",
+          "#87aac6",
+          "#aaceec",
+          "#d5f3ff"
+        ]
+      },
+      "data-trojan": {
+        "role": "tertiary",
+        "displayName": "Trojan Sea Green",
+        "canonical": "oklch(76.9% 0.065 178)",
+        "tonalRamp": [
+          "#070d0b",
+          "#1f2725",
+          "#344642",
+          "#4b6861",
+          "#638c82",
+          "#7bb2a5",
+          "#a1d6c9",
+          "#cef9ef"
+        ]
+      },
+      "data-centaur": {
+        "role": "tertiary",
+        "displayName": "Centaur Lilac",
+        "canonical": "oklch(77.0% 0.087 296)",
+        "tonalRamp": [
+          "#0c0a10",
+          "#26232c",
+          "#433f52",
+          "#645c7a",
+          "#867ba5",
+          "#a99bd2",
+          "#cdbff7",
+          "#f2e7ff"
+        ]
+      },
+      "data-tno": {
+        "role": "tertiary",
+        "displayName": "Kuiper Periwinkle",
+        "canonical": "oklch(71.4% 0.097 272)",
+        "tonalRamp": [
+          "#090b11",
+          "#202433",
+          "#39415a",
+          "#545f85",
+          "#717fb3",
+          "#90a2e2",
+          "#b7c7fd",
+          "#e0edff"
+        ]
+      },
+      "data-comet": {
+        "role": "tertiary",
+        "displayName": "Comet Ice",
+        "canonical": "oklch(90.8% 0.046 217)",
+        "tonalRamp": [
+          "#080c0d",
+          "#212627",
+          "#3e4344",
+          "#586467",
+          "#73868c",
+          "#8fabb2",
+          "#acd0db",
+          "#cff6ff"
+        ]
+      },
+      "data-other": {
+        "role": "tertiary",
+        "displayName": "Unclassed Grey",
+        "canonical": "oklch(72.5% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "data-earth-orbit": {
+        "role": "tertiary",
+        "displayName": "Earth Orbit Blue",
+        "canonical": "oklch(81.1% 0.096 256)",
+        "tonalRamp": [
+          "#070b11",
+          "#21252c",
+          "#384352",
+          "#50637c",
+          "#6984a9",
+          "#84a7d8",
+          "#a2ccff",
+          "#cff1ff"
+        ]
+      },
+      "ink-veil": {
+        "role": "neutral",
+        "displayName": "Ink Veil",
+        "canonical": "rgb(11 14 21 / 0.84)"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(236 232 223 / 0.16)"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgb(236 232 223 / 0.34)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Masthead headline only; second sentence in italic."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Object names on the card; About title at 20px."
+      },
+      "title": {
+        "displayName": "Annotation Lead",
+        "purpose": "Serif leads on map annotation plates; 14.5px for minor notes."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The Ecliptic name beside the orbit mark."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "Masthead standfirst, max 31rem, paper-2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Key rows, About text, menus, text buttons; tabular lining figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, date readout, key heading, card actions."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Datelines, status, key notes, result counts."
+      },
+      "map-label": {
+        "displayName": "Map Label",
+        "purpose": "Planet and object tags drawn over the canvas on a solid ink tag."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-drop",
+        "value": "0 18px 40px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Object card; menus and About use the same shape at 0.7."
+      },
+      {
+        "name": "thumb-focus",
+        "value": "0 0 0 3px #0b0e15, 0 0 0 5px #ece8df",
+        "purpose": "Keyboard focus on the scrubber thumb."
+      },
+      {
+        "name": "leader-halo",
+        "value": "SVG stroke #0b0e15 at 0.85 opacity, 4px, round caps",
+        "purpose": "Under every 1.2px leader line so it reads over dense field."
+      },
+      {
+        "name": "masthead-scrim",
+        "value": "radial-gradient(closest-side, rgb(11 14 21 / 0.88), rgb(11 14 21 / 0.55) 55%, transparent)",
+        "purpose": "Legibility scrim behind the masthead over the live field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All interface motion: panels, chapter bar, annotation fades, arrow nudge."
+      },
+      {
+        "name": "state-color",
+        "value": "0.2s",
+        "purpose": "Colour and border changes on hover and toggle."
+      },
+      {
+        "name": "panel-in",
+        "value": "0.35–0.45s, from opacity 0 and translateY(8px)",
+        "purpose": "Card, About and toast entrance."
+      },
+      {
+        "name": "chapter-wipe",
+        "value": "0.6s",
+        "purpose": "Chapter bar wipe, masthead copy swap, annotation fade."
+      },
+      {
+        "name": "camera-flight",
+        "value": "2.6–3.4s",
+        "purpose": "Camera moves between chapters and to a selected object; near-instant under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions and animations 0.01ms; time starts paused",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-compact",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "compact",
+        "value": "max-width: 860px or max-height: 620px"
+      }
+    ],
+    "dataRendering": {
+      "tonemap": "c * exposure -> 1 - exp(-c), screened over ink ground with 35% corner falloff",
+      "classAlpha": {
+        "main": 0.105,
+        "mars": 0.22,
+        "hilda": 0.55,
+        "trojan": 0.55,
+        "centaur": 1.0,
+        "tno": 0.85,
+        "other": 0.8,
+        "comet": 1.0,
+        "neo": 0.42,
+        "pha": 1.25
+      },
+      "classSize": {
+        "main": 1.05,
+        "mars": 1.15,
+        "hilda": 1.35,
+        "trojan": 1.35,
+        "centaur": 2.2,
+        "tno": 1.8,
+        "other": 1.6,
+        "comet": 2.2,
+        "neo": 1.7,
+        "pha": 2.6
+      },
+      "planetInks": [
+        "#c9c2b4",
+        "#e8d9b0",
+        "#9cc4ff",
+        "#e07a54",
+        "#e2c79c",
+        "#e6d3a1",
+        "#a9dbe3",
+        "#7f9ff0"
+      ],
+      "orbitLines": "planet orbits paper at 0.16 (Earth 0.26); Earth emphasis #99c4ff at 0.75; chapter and selected orbits at 0.85"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action (Begin the story): paper fill, ink text, arrow nudges on hover.",
+      "html": "<button class=\"ds-btn-primary\">Begin the story <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h9M8.5 4.5 12 8l-3.5 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;background:#ece8df;color:#0b0e15;padding:12px 18px 12px 20px;font:600 15px/1 'Libre Franklin','Helvetica Neue',Arial,sans-serif;border:0;border-radius:2px;cursor:pointer;transition:transform .4s cubic-bezier(0.16,1,0.3,1)}.ds-btn-primary svg{transition:transform .4s cubic-bezier(0.16,1,0.3,1)}.ds-btn-primary:hover svg{transform:translateX(3px)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #ece8df;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions such as Follow; inverts to a paper fill when pressed.",
+      "html": "<div class=\"ds-wrap\"><button class=\"ds-btn-outline\">Follow</button><button class=\"ds-btn-outline\" aria-pressed=\"true\">Following</button></div>",
+      "css": ".ds-wrap{display:flex;gap:10px;background:#0b0e15;padding:16px}.ds-btn-outline{font:600 13px 'Libre Franklin','Helvetica Neue',Arial,sans-serif;color:#ece8df;background:none;padding:7px 12px;border:1px solid rgb(236 232 223 / .34);border-radius:2px;cursor:pointer}.ds-btn-outline:hover{border-color:#ece8df}.ds-btn-outline[aria-pressed=true]{background:#ece8df;color:#0b0e15;border-color:#ece8df}.ds-btn-outline:focus-visible{outline:2px solid #ece8df;outline-offset:3px}"
+    },
+    {
+      "name": "Speed Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-option",
+      "description": "Hairline-divided options; the checked one is a paper fill.",
+      "html": "<div class=\"ds-bg\"><div class=\"ds-seg\" role=\"radiogroup\"><button role=\"radio\" aria-checked=\"false\">Day</button><button role=\"radio\" aria-checked=\"true\">Week</button><button role=\"radio\" aria-checked=\"false\">Month</button><button role=\"radio\" aria-checked=\"false\">Year</button><span>per second</span></div></div>",
+      "css": ".ds-bg{background:#0b0e15;padding:16px}.ds-seg{display:inline-flex;align-items:center;border:1px solid rgb(236 232 223 / .16);border-radius:2px;font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif}.ds-seg button{font:inherit;font-size:13px;color:#aab0bd;background:none;border:0;padding:7px 10px;cursor:pointer}.ds-seg button+button{border-left:1px solid rgb(236 232 223 / .16)}.ds-seg button:hover{color:#ece8df}.ds-seg button[aria-checked=true]{background:#ece8df;color:#0b0e15;font-weight:600}.ds-seg button:focus-visible{outline:2px solid #ece8df;outline-offset:3px}.ds-seg span{padding:0 10px;font-size:12px;color:#8a91a0;border-left:1px solid rgb(236 232 223 / .16)}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Unboxed input on a hairline underline with a slash key hint; underline turns paper on focus.",
+      "html": "<div class=\"ds-bg\"><label class=\"ds-search\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"m10.5 10.5 3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg><input placeholder=\"Find Apophis, Bennu, Halley…\"><kbd>/</kbd></label></div>",
+      "css": ".ds-bg{background:#0b0e15;padding:16px}.ds-search{display:flex;align-items:center;gap:10px;width:280px;border-bottom:1px solid rgb(236 232 223 / .34);color:#aab0bd}.ds-search input{flex:1;min-width:0;height:40px;background:none;border:0;color:#ece8df;font:400 15px 'Libre Franklin','Helvetica Neue',Arial,sans-serif;caret-color:#ff5a36}.ds-search input::placeholder{color:#8a91a0}.ds-search input:focus{outline:none}.ds-search:focus-within{border-bottom-color:#ece8df}.ds-search:focus-within kbd{display:none}.ds-search kbd{font:500 11px/1 'Libre Franklin',sans-serif;color:#8a91a0;border:1px solid rgb(236 232 223 / .16);padding:3px 6px;border-radius:2px}"
+    },
+    {
+      "name": "Chapter Rail",
+      "kind": "nav",
+      "refersTo": "chapter-tab",
+      "description": "Named story chapters on hairlines; a 2px paper bar marks the current one and completed ones stay ruled.",
+      "html": "<div class=\"ds-bg\"><ol class=\"ds-rail\"><li><button class=\"done\">The crowd</button></li><li><button aria-current=\"step\">The neighbours</button></li><li><button>The one test</button></li><li><button>Explore</button></li></ol></div>",
+      "css": ".ds-bg{background:#0b0e15;padding:16px}.ds-rail{display:flex;gap:2px;margin:0;padding:0;list-style:none}.ds-rail button{position:relative;padding:9px 14px 11px;font:500 14px/1 'Libre Franklin','Helvetica Neue',Arial,sans-serif;color:#aab0bd;background:none;border:0;border-top:1px solid rgb(236 232 223 / .16);cursor:pointer;transition:color .2s}.ds-rail button::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#ece8df;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(0.16,1,0.3,1)}.ds-rail button:hover,.ds-rail button[aria-current=step]{color:#ece8df}.ds-rail button[aria-current=step]::before,.ds-rail button.done::before{transform:scaleX(1)}.ds-rail button.done::before{background:rgb(236 232 223 / .34)}.ds-rail button:focus-visible{outline:2px solid #ece8df;outline-offset:3px}"
+    },
+    {
+      "name": "Object Card",
+      "kind": "card",
+      "refersTo": "object-card",
+      "description": "Ink-veil panel with serif name, hazard flag, hairline-ruled fact table and actions.",
+      "html": "<div class=\"ds-bg\"><section class=\"ds-card\"><h2>Apophis</h2><p class=\"ds-sub\">No. 99,942 · Aten (Earth-crossing)</p><p class=\"ds-flag\">Potentially hazardous asteroid</p><dl><dt>Size</dt><dd>340 m</dd><dt>From Earth now</dt><dd>1.10 AU <small>165M km</small></dd><dt>One orbit takes</dt><dd>324 days</dd></dl></section></div>",
+      "css": ".ds-bg{background:#0b0e15;padding:24px}.ds-card{width:300px;background:rgb(11 14 21 / .84);border:1px solid rgb(236 232 223 / .16);padding:16px 18px 14px;box-shadow:0 18px 40px -12px rgb(0 0 0 / .6);color:#ece8df;font:400 14px/1.45 'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}.ds-card h2{margin:0;font:600 22px/1.15 'Source Serif 4',Georgia,serif;letter-spacing:-.01em}.ds-sub{margin:4px 0 0;color:#aab0bd;font-size:13px}.ds-flag{margin:10px 0 0;display:inline-block;font:600 12px/1 'Libre Franklin',sans-serif;color:#ff5a36;border:1px solid #ff5a36;padding:5px 7px;border-radius:2px}.ds-card dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid rgb(236 232 223 / .16)}.ds-card dt,.ds-card dd{margin:0;padding:6px 0;border-bottom:1px solid rgb(236 232 223 / .16);font-size:13px}.ds-card dt{color:#aab0bd;padding-right:14px}.ds-card dd{text-align:right}.ds-card small{color:#8a91a0;font-size:12px}"
+    },
+    {
+      "name": "Population Key",
+      "kind": "custom",
+      "description": "Toggleable population rows with dot swatch and exact tabular count; hidden rows go hollow and struck through.",
+      "html": "<div class=\"ds-key\"><h2>Populations <span>click to show or hide</span></h2><ul><li><button aria-pressed=\"true\" style=\"--c:#ff5a36\"><i></i><b>Potentially hazardous</b><em>2,558</em></button></li><li><button aria-pressed=\"true\" style=\"--c:#f2a93b\"><i></i><b>Other near-Earth asteroids</b><em>40,760</em></button></li><li><button aria-pressed=\"false\" style=\"--c:#e9e3d5\"><i></i><b>Main belt</b><em>1,489,977</em></button></li></ul></div>",
+      "css": ".ds-key{width:304px;background:rgb(11 14 21 / .93);padding:10px 12px 12px;font:400 14px/1.45 'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums;color:#ece8df}.ds-key h2{margin:0 0 8px;font:600 13px/1.2 'Libre Franklin',sans-serif;display:flex;justify-content:space-between;align-items:baseline}.ds-key h2 span{font-weight:400;font-size:12px;color:#8a91a0}.ds-key ul{margin:0;padding:0;list-style:none;border-top:1px solid rgb(236 232 223 / .16)}.ds-key button{width:100%;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;padding:7px 0;border:0;border-bottom:1px solid rgb(236 232 223 / .16);background:none;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}.ds-key i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--c);justify-self:center}.ds-key b{font-weight:400}.ds-key em{font-style:normal;color:#aab0bd;font-size:13px}.ds-key button[aria-pressed=false] i{background:transparent}.ds-key button[aria-pressed=false] b,.ds-key button[aria-pressed=false] em{color:#8a91a0;text-decoration:line-through;text-decoration-color:rgb(236 232 223 / .34)}.ds-key button:focus-visible{outline:2px solid #ece8df;outline-offset:3px}"
+    },
+    {
+      "name": "Annotation with Leader Line",
+      "kind": "custom",
+      "refersTo": "annotation-plate",
+      "description": "The graphics-desk caption: serif lead on an ink plate, tied to the data by a haloed hairline ending in a dot.",
+      "html": "<div class=\"ds-field\"><svg class=\"ds-lead\" viewBox=\"0 0 120 70\" width=\"120\" height=\"70\" aria-hidden=\"true\"><line x1=\"4\" y1=\"66\" x2=\"116\" y2=\"4\" stroke=\"#0b0e15\" stroke-opacity=\".85\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"4\" y1=\"66\" x2=\"116\" y2=\"4\" stroke=\"#ece8df\" stroke-opacity=\".92\" stroke-width=\"1.2\"/><circle cx=\"116\" cy=\"4\" r=\"3\" fill=\"#ece8df\" stroke=\"#0b0e15\" stroke-width=\"1.5\"/></svg><div class=\"ds-note pha\"><b>65803 Didymos</b><p>780 m across, with its moon Dimorphos. The only asteroid system humans have deliberately pushed.</p></div></div>",
+      "css": ".ds-field{position:relative;background:radial-gradient(circle at 75% 20%,rgb(233 227 213 / .35),#0b0e15 60%);padding:24px 24px 24px 24px;height:190px}.ds-lead{position:absolute;left:236px;top:14px}.ds-note{position:absolute;left:24px;top:80px;width:236px;padding:7px 10px 8px;background:rgb(11 14 21 / .9);text-align:right;font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif}.ds-note b{display:block;font:600 16.5px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.005em;color:#ece8df}.ds-note.pha b{color:#ff5a36}.ds-note.neo b{color:#f2a93b}.ds-note p{margin:3px 0 0;font-size:13px;line-height:1.42;color:#aab0bd}"
+    },
+    {
+      "name": "Time Bar",
+      "kind": "custom",
+      "refersTo": "timebar",
+      "description": "Bottom time axis: icon play button, date readout, hairline scrubber with year ticks, text buttons.",
+      "html": "<div class=\"ds-bar\"><button class=\"ds-icon\" aria-label=\"Pause\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\"><path d=\"M5 3.5v9M11 3.5v9\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button><output>8 Dec 2026</output><input type=\"range\" min=\"0\" max=\"100\" value=\"50\" aria-label=\"Date\"><button class=\"ds-text\">Today</button><span class=\"ds-sep\"></span><button class=\"ds-text\">Share</button></div>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:18px;height:58px;padding:0 24px;background:rgb(11 14 21 / .84);border-top:1px solid rgb(236 232 223 / .16);color:#ece8df;font:400 14px 'Libre Franklin','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}.ds-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgb(236 232 223 / .34);border-radius:2px;background:none;color:inherit;cursor:pointer}.ds-icon:hover{border-color:#ece8df}.ds-bar output{font:600 15px/1 'Libre Franklin',sans-serif;white-space:nowrap}.ds-bar input{-webkit-appearance:none;appearance:none;flex:1;height:34px;background:none;margin:0}.ds-bar input::-webkit-slider-runnable-track{height:1px;background:rgb(236 232 223 / .34)}.ds-bar input::-moz-range-track{height:1px;background:rgb(236 232 223 / .34)}.ds-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:18px;margin-top:-9px;background:#ece8df;border-radius:1px}.ds-bar input::-moz-range-thumb{width:3px;height:18px;background:#ece8df;border:0;border-radius:1px}.ds-text{font:inherit;font-size:13.5px;color:#aab0bd;background:none;border:0;padding:8px 2px;cursor:pointer}.ds-text:hover{color:#ece8df}.ds-sep{width:1px;height:20px;background:rgb(236 232 223 / .16)}.ds-bar button:focus-visible{outline:2px solid #ece8df;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graphics Desk at Night",
+    "overview": "\n**Creative North Star: \"The Graphics Desk at Night\"**\n\nEcliptic is a single full-bleed chart. The live field of 1.6 million points is the page; everything else is furniture a newspaper graphics desk would put on top of a chart: a serif headline with a live number in it, hairline leader lines that end in small dots, short captions on dark plates, a key with exact counts, and a time axis along the bottom. The interface never competes with the data. It is printed in one light ink (warm paper) on one dark ground (blue-cast ink), with hierarchy carried by three steps of text tone rather than by size or colour.\n\nThe field itself reads as tone, not colour. The main belt is drawn in pale newsprint white at very low alpha and accumulated additively, so where objects crowd the map gets lighter, the way ink density reads on newsprint. Colour is spent on meaning: amber and vermilion mark the near-Earth and hazardous populations, and the outer populations sit in cool, muted inks. Depth comes from translucent ink plates and one soft drop shadow on floating panels; there is no glass, blur or glow on the UI.\n\nThe system rejects the sci-fi HUD and mission-control costume: no neon, no glowing chrome, no monospace telemetry, no corner brackets.",
+    "keyCharacteristics": [
+      "One dark ground (#0b0e15 ink, blue-cast, never pure black) and one light ink (#ece8df paper) for all chrome.",
+      "Source Serif 4 speaks (headline, object names, annotation leads); Libre Franklin labels and counts, with tabular lining figures everywhere.",
+      "1px hairlines at two strengths are the only structural lines.",
+      "Square furniture: 2px corners on controls, none on panels.",
+      "Warm colour means hazard.",
+      "The active, pressed or checked state is a solid paper fill with ink text."
+    ],
+    "rules": [
+      {
+        "name": "The Warm Means Hazard Rule",
+        "body": "Amber and vermilion are the only saturated warm colours in the chrome and the asteroid field, and they mean near-Earth and hazardous. Never use them for emphasis, links, buttons or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "All chrome is paper on ink. Hierarchy comes from paper, paper-2 and paper-3, not from new hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The Density Is Value Rule",
+        "body": "The field is accumulated additively into a float buffer, tone-mapped with a soft shoulder (1 - e^-x) and screened over the ink ground with a faint corner falloff. Crowding reads as lightness and never clips to white. Common populations get low alpha; rare ones get size and full alpha.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Names, Sans Counts Rule",
+        "body": "Serif is for headlines, names and annotation leads. Every number, unit, label and control is Libre Franklin with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All type is sentence case. No uppercase labels, no letter-spaced small caps, no text above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Glass Rule",
+        "body": "Panels are tinted ink, never blurred. No backdrop-filter, no glow, no gradient borders.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Step Back By Tone Rule",
+        "body": "When chrome must recede (the key during story chapters), it dims its text to paper-2 and paper-3. Never lower panel opacity.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every chrome element in paper on ink, and express hierarchy with paper, paper-2 and paper-3.",
+      "**Do** reserve amber (#f2a93b) and vermilion (#ff5a36) for near-Earth and hazardous objects.",
+      "**Do** draw structure with 1px hairlines at 16% or 34% paper, and separate rows with rules rather than space.",
+      "**Do** set names and headlines in Source Serif 4 and every number in Libre Franklin with tabular lining figures.",
+      "**Do** annotate the field with plates and leader lines (1.2px paper over a 4px ink halo, dot at the end).",
+      "**Do** show selected, pressed and checked states as a paper fill with ink text.",
+      "**Do** let common populations fade to low alpha so the field reads as density; give rare populations size instead.",
+      "**Do** use cubic-bezier(0.16, 1, 0.3, 1) for interface motion and honour reduced motion."
+    ],
+    "donts": [
+      "**Don't** use pure black; the ground is blue-cast ink (#0b0e15).",
+      "**Don't** add glow, neon, blur, glass or gradient borders to any UI element.",
+      "**Don't** use rounded cards or pill buttons; corners stop at 2px.",
+      "**Don't** add uppercase labels, letter-spaced eyebrows or text above headings.",
+      "**Don't** dim chrome by lowering panel opacity; dim its text.",
+      "**Don't** introduce a new hue for chrome emphasis, links or buttons.",
+      "**Don't** dress the interface as a HUD or mission-control console (monospace telemetry, corner brackets, scanlines)."
+    ]
+  }
+}

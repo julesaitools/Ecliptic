@@ -372,9 +372,9 @@ const overlap = (x, y, w, h) => {
 };
 const inKeepOut = (x, y) => keepOut.some(([l, t, r, b]) => x > l && x < r && y > t && y < b);
 
-function layoutNotes(W, H, sun) {
+function layoutNotes(W, H, sun, reserved = []) {
   const t = performance.now();
-  const placed = [];
+  const placed = reserved.slice(); // the Sun and Earth labels outrank captions
   for (const n of notes) {
     const pts = n.spec.anchors.map((f) => {
       const p = applyScale(f(), state.scaleMix, [0, 0, 0]);
@@ -525,25 +525,28 @@ function frame(t) {
   const W = cssW, H = cssH;
   const sun = camera.project([0, 0, 0], W, H, [0, 0, 0]);
   if (t - lastKeepOut > 400) { measureKeepOut(); lastKeepOut = t; }
-  const plates = layoutNotes(W, H, sun);
-
   // Planet labels: placed in priority order, each one only if it collides with
   // nothing already placed (other labels, annotation plates, UI chrome).
+  // The Sun and Earth are reserved first, so captions move around them.
   const all = [[0, 0, 0], ...pp];
-  const taken = plates.slice();
-  const noted = new Set(notes.filter((n) => n.layout?.visible && n.spec.planet !== undefined).map((n) => n.spec.planet));
+  const noted = new Set(notes.filter((n) => n.spec.planet !== undefined).map((n) => n.spec.planet));
+  const boxes = all.map((pos, k) => {
+    const sp = camera.project(applyScale(pos, state.scaleMix, tmp), W, H, [0, 0, 0]);
+    const el = planetLabels[k];
+    if (!el.w) el.w = el.offsetWidth || 50;
+    return sp ? { sp, box: [sp[0] + 7, sp[1] - 20, el.w, 17] } : null;
+  });
+  const fits = (b) => b[0] > 0 && b[0] + b[2] < W && b[1] > 0 && b[1] + b[3] < H && overlap(b[0], b[1], b[2], b[3]) === 0;
+  const reserved = [0, 3].filter((k) => boxes[k] && !noted.has(k) && fits(boxes[k].box)).map((k) => boxes[k].box);
+  const plates = layoutNotes(W, H, sun, reserved);
+  const taken = plates.slice(reserved.length);
   for (const k of LABEL_PRIORITY) {
     const el = planetLabels[k];
-    const sp = camera.project(applyScale(all[k], state.scaleMix, tmp), W, H, [0, 0, 0]);
-    if (!el.w) el.w = el.offsetWidth || 50;
-    let show = !!sp && !noted.has(k);
-    let box = null;
-    if (show) {
-      box = [sp[0] + 7, sp[1] - 20, el.w, 17];
-      show = box[0] > 0 && box[0] + box[2] < W && box[1] > 0 && box[1] + box[3] < H &&
-        overlap(box[0], box[1], box[2], box[3]) === 0 &&
-        !taken.some((r) => box[0] < r[0] + r[2] && box[0] + box[2] > r[0] && box[1] < r[1] + r[3] && box[1] + box[3] > r[1]);
-    }
+    const b = boxes[k];
+    const sp = b && b.sp;
+    const box = b && b.box;
+    let show = !!b && !noted.has(k) && fits(box) &&
+      ((k === 0 || k === 3) || !taken.some((r) => box[0] < r[0] + r[2] && box[0] + box[2] > r[0] && box[1] < r[1] + r[3] && box[1] + box[3] > r[1]));
     if (show) taken.push(box);
     el.style.display = show ? '' : 'none';
     el.classList.toggle('sel', k === 3 && !!ch.earth);
@@ -913,6 +916,7 @@ function bindUI() {
   $('#keyToggle').addEventListener('click', (e) => {
     const open = !$('#key').classList.contains('open');
     $('#key').classList.toggle('open', open);
+    document.body.classList.toggle('key-open', open);
     e.currentTarget.setAttribute('aria-expanded', String(open));
   });
 
