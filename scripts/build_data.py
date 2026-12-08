@@ -58,8 +58,8 @@ CLASSES = [
     (5, "tno", "Trans-Neptunian", "Beyond Neptune, including Pluto"),
     (6, "other", "Other asteroids", "Unusual orbits outside the main groups"),
     (7, "comet", "Comets", "Periodic and long-period comets"),
-    (8, "neo", "Near-Earth objects", "Perihelion within 1.3 AU of the Sun"),
-    (9, "pha", "Potentially hazardous", "Large enough and close enough to matter"),
+    (8, "neo", "Other near-Earth asteroids", "Near-Earth asteroids not classed as hazardous"),
+    (9, "pha", "Potentially hazardous", "Near-Earth asteroids large and close enough to matter"),
 ]
 
 JPL_CLASS_NAMES = {
@@ -135,10 +135,75 @@ def population(r, a, e, inc):
     return 6
 
 
+def fetch_previous(site):
+    """The meta.json currently live, so each weekly build can report what changed."""
+    if not site:
+        return None
+    try:
+        with urllib.request.urlopen(site.rstrip("/") + "/data/meta.json", timeout=60) as r:
+            return json.loads(r.read())
+    except Exception as exc:
+        print(f"  no previous build to compare with ({exc})", file=sys.stderr)
+        return None
+
+
+def write_feed(out, site, meta, previous):
+    """Atom feed with one entry per catalogue update (keeps the last 26)."""
+    from xml.sax.saxutils import escape
+    site = (site or "https://julesaitools.github.io/ecliptic/").rstrip("/") + "/"
+    entries = []
+    if previous is not None:
+        try:
+            with urllib.request.urlopen(site + "feed.json", timeout=60) as r:
+                entries = json.loads(r.read())
+        except Exception:
+            entries = []
+    total, nea, pha = meta["catalogueTotal"], meta["neaTotal"], meta["phaTotal"]
+    if previous and previous.get("catalogueTotal"):
+        d_total = total - previous["catalogueTotal"]
+        d_nea = nea - (previous.get("neaTotal") or nea)
+        d_pha = pha - (previous.get("phaTotal") or pha)
+        summary = (f"{total:,} asteroids and comets catalogued ({d_total:+,} since the last update). "
+                   f"{nea:,} near-Earth asteroids ({d_nea:+,}), {pha:,} potentially hazardous ({d_pha:+,}).")
+    else:
+        summary = (f"{total:,} asteroids and comets catalogued. "
+                   f"{nea:,} near-Earth asteroids, {pha:,} potentially hazardous.")
+    day = meta["builtAt"][:10]
+    entries = [e for e in entries if e.get("date") != day]
+    entries.insert(0, {"date": day, "updated": meta["builtAt"], "summary": summary})
+    entries = entries[:26]
+    with open(os.path.join(out, "..", "feed.json"), "w") as fh:
+        json.dump(entries, fh, indent=1)
+    items = "".join(
+        f"""  <entry>
+    <title>Catalogue update, {e['date']}</title>
+    <id>{site}#update-{e['date']}</id>
+    <link href="{site}"/>
+    <updated>{e['updated'].replace('Z', ':00Z')}</updated>
+    <summary>{escape(e['summary'])}</summary>
+  </entry>
+""" for e in entries)
+    feed = f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Ecliptic: weekly catalogue updates</title>
+  <subtitle>Every known asteroid and comet, refreshed weekly from the NASA/JPL Small-Body Database.</subtitle>
+  <id>{site}</id>
+  <link href="{site}"/>
+  <link rel="self" href="{site}feed.xml"/>
+  <updated>{entries[0]['updated'].replace('Z', ':00Z')}</updated>
+  <author><name>Ecliptic</name></author>
+{items}</feed>
+"""
+    with open(os.path.join(out, "..", "feed.xml"), "w") as fh:
+        fh.write(feed)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", default=".cache/sbdb")
     ap.add_argument("--out", default="site/data")
+    ap.add_argument("--previous", default="https://julesaitools.github.io/ecliptic/",
+                    help="live site to compare against for the weekly update feed ('' to skip)")
     args = ap.parse_args()
 
     print("Ecliptic data build", file=sys.stderr)
@@ -255,8 +320,14 @@ def main():
         "classes": classes,
         "jplClasses": JPL_CLASS_NAMES,
     }
+    meta["neaTotal"] = classes[8]["count"] + classes[9]["count"]
+    meta["neoComets"] = meta["neoTotal"] - meta["neaTotal"]
+    previous = fetch_previous(args.previous)
+    if previous and previous.get("builtAt") != meta["builtAt"]:
+        meta["previous"] = {k: previous.get(k) for k in ("builtAt", "catalogueTotal", "neaTotal", "phaTotal")}
     with open(os.path.join(args.out, "meta.json"), "w") as fh:
         json.dump(meta, fh, indent=1)
+    write_feed(args.out, args.previous, meta, previous)
     with open(os.path.join(args.out, "search.json"), "w") as fh:
         json.dump(search, fh, separators=(",", ":"), ensure_ascii=False)
 

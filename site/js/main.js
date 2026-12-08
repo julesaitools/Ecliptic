@@ -99,8 +99,13 @@ function applyMeta() {
   $('#total').textContent = fmt(meta.catalogueTotal);
   document.title = `Ecliptic · ${fmt(meta.catalogueTotal)} asteroids and comets`;
   const built = new Date(meta.builtAt.replace('Z', ':00Z'));
-  $('#keyNote').innerHTML = `${fmt(meta.drawn)} objects drawn. ${fmt(meta.skippedOpen)} comets on open, one-time paths aren’t shown. Catalogue from NASA/JPL, updated ${fmtDate(built)}.`;
+  $('#keyNote').innerHTML = `${fmt(meta.drawn)} objects drawn. ${fmt(meta.skippedOpen)} comets on open, one-time paths aren’t shown. Near-Earth comets (${fmt(meta.neoComets ?? 0)}) are counted with comets.`;
   $('#aboutData').innerHTML = `This build holds <strong>${fmt(meta.catalogueTotal)}</strong> objects, fetched from JPL on ${fmtDate(built)} and refreshed every week. Orbits are given at epoch ${meta.refDate}.`;
+  const prev = meta.previous;
+  const delta = prev && prev.catalogueTotal ? meta.catalogueTotal - prev.catalogueTotal : 0;
+  $('#dateline').innerHTML = `Live NASA/JPL data, updated ${fmtDate(built)}` +
+    (delta > 0 ? ` · <span class="delta">+${fmt(delta)}</span> new since the last update` : '') +
+    ` · refreshed weekly · <a href="feed.xml">Follow updates</a>`;
   buildKey();
   setStatus(`Loading ${fmt(meta.drawn)} orbits…`);
 }
@@ -140,6 +145,7 @@ async function loadObjects() {
     const hit = searchIndex.find((r) => r[2] === n);
     if (hit) notable[n] = hit[0];
   }
+  setChapter('intro', { fly: false });
   applyHash();
 }
 
@@ -194,6 +200,11 @@ const CHAPTERS = {
     deck: () => 'Every object in NASA’s catalogue of small bodies, each moving along its own orbit around the Sun. Drag to turn, scroll to zoom, or begin the story.',
     cam: { target: [0, 0, 0], distance: 12.5, pitch: 0.62, yaw: -0.95 },
     spin: 0.018,
+    notes: () => [
+      { anchors: [() => polar(2.8, jupiterAngle() + 2.4)], title: 'Main belt', text: `${fmt(count('main'))} asteroids between Mars and Jupiter.` },
+      innerWidth > 860 && { anchors: [() => polar(5.2, jupiterAngle() + Math.PI / 3)], title: 'Jupiter Trojans', text: `${fmt(count('trojan'))}, sharing Jupiter’s orbit.` },
+      { anchors: [() => planetPos(2)], planet: 3, title: 'Earth', text: `${fmt(count('neo') + count('pha'))} asteroids cross or approach its orbit.`, kind: 'neo' },
+    ].filter(Boolean),
   },
   crowd: {
     h1: () => 'Most of them keep their distance.',
@@ -209,7 +220,7 @@ const CHAPTERS = {
   },
   neighbours: {
     h1: () => `<span class="hl-neo">${fmt(count('neo') + count('pha'))}</span> pass near Earth’s orbit.`,
-    deck: () => `These are the near-Earth asteroids. <span class="pha">${fmt(count('pha'))}</span> of them are large enough (about 140 m or more) and come close enough (within 7.5 million km of Earth’s orbit) to be called potentially hazardous. None of the known large ones has a significant chance of hitting Earth in the next 100 years, according to NASA.`,
+    deck: () => `These are the near-Earth asteroids (another ${fmt(meta.neoComets ?? 0)} near-Earth comets are counted with the comets). <span class="pha">${fmt(count('pha'))}</span> of them are large enough (about 140 m or more) and come close enough (within 7.5 million km of Earth’s orbit) to be called potentially hazardous. None of the known large ones has a significant chance of hitting Earth in the next 100 years, according to NASA.`,
     cam: { target: [0, 0, 0], distance: 4.6, pitch: 0.78 },
     spin: 0.01,
     focus: ['neo', 'pha', 'comet'],
@@ -233,7 +244,7 @@ const CHAPTERS = {
     earth: true,
     orbits: () => (notable.Didymos !== undefined ? [[notable.Didymos, STYLE.pha.color]] : []),
     notes: () => [
-      notable.Didymos !== undefined && { anchors: [() => objPos(notable.Didymos)], title: '65803 Didymos today', text: '780 m across, with its moon Dimorphos. The only asteroid system humans have deliberately pushed.', side: 'auto', kind: 'pha' },
+      notable.Didymos !== undefined && { anchors: [() => objPos(notable.Didymos)], title: '65803 Didymos', text: '780 m across, with its moon Dimorphos. The only asteroid system humans have deliberately pushed.', side: 'auto', kind: 'pha' },
       notable.Didymos !== undefined && { anchors: [() => cat.positionAt(notable.Didymos, DART_JD)], title: 'DART impact, 26 Sep 2022', text: 'Didymos was here, about 11 million km from Earth.', side: 'auto', kind: 'minor' },
     ].filter(Boolean),
   },
@@ -258,6 +269,9 @@ function setChapter(key, { fly = true } = {}) {
   const ch = CHAPTERS[key];
   if (!ch || !meta) return;
   state.chapter = key;
+  // "The one test" is about where Didymos is today: hold the clock there.
+  if (key === 'test') { state.resumeAfterTest = state.playing; state.jd = jdFromDate(new Date()); setPlaying(false); }
+  else if (state.resumeAfterTest) { state.resumeAfterTest = false; setPlaying(true); }
   const mast = $('.masthead');
   mast.classList.add('swap');
   setTimeout(() => {
@@ -320,11 +334,13 @@ function setNotes(list) {
     const g = document.createElementNS(SVGNS, 'g');
     g.setAttribute('class', 'g hide');
     const parts = spec.anchors.map(() => {
+      const halo = document.createElementNS(SVGNS, 'line');
+      halo.setAttribute('class', 'halo');
       const line = document.createElementNS(SVGNS, 'line');
       const dot = document.createElementNS(SVGNS, 'circle');
-      dot.setAttribute('r', '2.6'); dot.setAttribute('class', 'dot');
-      g.append(line, dot);
-      return { line, dot };
+      dot.setAttribute('r', '3'); dot.setAttribute('class', 'dot');
+      g.append(halo, line, dot);
+      return { halo, line, dot };
     });
     svg.appendChild(g);
     const n = { spec, el, g, parts, born: performance.now() + 900 + k * 260, side: null };
@@ -399,14 +415,20 @@ function layoutNotes(W, H, sun) {
     n.parts.forEach((part, k) => {
       const p = pts[k];
       const ok = !!p;
-      part.line.style.display = part.dot.style.display = ok ? '' : 'none';
+      part.halo.style.display = part.line.style.display = part.dot.style.display = ok ? '' : 'none';
       if (!ok) return;
-      part.line.setAttribute('x1', ax); part.line.setAttribute('y1', ay);
-      part.line.setAttribute('x2', p[0]); part.line.setAttribute('y2', p[1]);
+      for (const l of [part.halo, part.line]) {
+        l.setAttribute('x1', ax); l.setAttribute('y1', ay);
+        l.setAttribute('x2', p[0]); l.setAttribute('y2', p[1]);
+      }
+      if (visible) placed.push([p[0] - 6, p[1] - 6, 12, 12]); // keep labels off the anchor
       part.dot.setAttribute('cx', p[0]); part.dot.setAttribute('cy', p[1]);
     });
   }
+  return placed;
 }
+// Sun, Earth, Jupiter, Mars, Saturn, Venus, Mercury, Uranus, Neptune
+const LABEL_PRIORITY = [0, 3, 5, 4, 6, 2, 1, 7, 8];
 
 // planet + selection labels
 const planetLabels = ['Sun', ...PLANET_NAMES].map((name) => {
@@ -500,19 +522,35 @@ function frame(t) {
 
   if (captureRequest) { const r = captureRequest; captureRequest = null; r(); }
 
-  // labels
   const W = cssW, H = cssH;
   const sun = camera.project([0, 0, 0], W, H, [0, 0, 0]);
+  if (t - lastKeepOut > 400) { measureKeepOut(); lastKeepOut = t; }
+  const plates = layoutNotes(W, H, sun);
+
+  // Planet labels: placed in priority order, each one only if it collides with
+  // nothing already placed (other labels, annotation plates, UI chrome).
   const all = [[0, 0, 0], ...pp];
-  all.forEach((pos, k) => {
+  const taken = plates.slice();
+  const noted = new Set(notes.filter((n) => n.layout?.visible && n.spec.planet !== undefined).map((n) => n.spec.planet));
+  for (const k of LABEL_PRIORITY) {
     const el = planetLabels[k];
-    const sp = camera.project(applyScale(pos, state.scaleMix, tmp), W, H, [0, 0, 0]);
-    const show = sp && sp[0] > 0 && sp[0] < W && sp[1] > 0 && sp[1] < H && !inKeepOut(sp[0] + 20, sp[1] - 10) && (k === 0 || !sun || Math.hypot(sp[0] - sun[0], sp[1] - sun[1]) > 26);
+    const sp = camera.project(applyScale(all[k], state.scaleMix, tmp), W, H, [0, 0, 0]);
+    if (!el.w) el.w = el.offsetWidth || 50;
+    let show = !!sp && !noted.has(k);
+    let box = null;
+    if (show) {
+      box = [sp[0] + 7, sp[1] - 20, el.w, 17];
+      show = box[0] > 0 && box[0] + box[2] < W && box[1] > 0 && box[1] + box[3] < H &&
+        overlap(box[0], box[1], box[2], box[3]) === 0 &&
+        !taken.some((r) => box[0] < r[0] + r[2] && box[0] + box[2] > r[0] && box[1] < r[1] + r[3] && box[1] + box[3] > r[1]);
+    }
+    if (show) taken.push(box);
     el.style.display = show ? '' : 'none';
     el.classList.toggle('sel', k === 3 && !!ch.earth);
-    if (show) el.style.transform = `translate(${(sp[0] + 8).toFixed(1)}px, ${(sp[1] - 16).toFixed(1)}px)`;
+    el.classList.toggle('minor', k !== 0 && k !== 3);
+    if (show) el.style.transform = `translate(${box[0].toFixed(1)}px, ${box[1].toFixed(1)}px)`;
     el.dataset.x = sp ? sp[0] : -1; el.dataset.y = sp ? sp[1] : -1; el.dataset.show = show ? 1 : 0;
-  });
+  }
   if (state.selected >= 0 && cat) {
     const sp = camera.project(applyScale(objPos(state.selected), state.scaleMix, tmp), W, H, [0, 0, 0]);
     const show = !!sp && sp[0] > -20 && sp[0] < W + 20;
@@ -525,8 +563,6 @@ function frame(t) {
   } else {
     selRing.style.display = selLabel.style.display = 'none';
   }
-  if (t - lastKeepOut > 400) { measureKeepOut(); lastKeepOut = t; }
-  layoutNotes(W, H, sun);
   updateTimeUI();
   requestAnimationFrame(frame);
 }
