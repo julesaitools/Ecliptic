@@ -244,8 +244,8 @@ const CHAPTERS = {
     earth: true,
     orbits: () => (notable.Didymos !== undefined ? [[notable.Didymos, STYLE.pha.color]] : []),
     notes: () => [
-      notable.Didymos !== undefined && { anchors: [() => objPos(notable.Didymos)], title: '65803 Didymos', text: '780 m across, with its moon Dimorphos. The only asteroid system humans have deliberately pushed.', side: 'auto', kind: 'pha' },
-      notable.Didymos !== undefined && { anchors: [() => cat.positionAt(notable.Didymos, DART_JD)], title: 'DART impact, 26 Sep 2022', text: 'Didymos was here, about 11 million km from Earth.', side: 'auto', kind: 'minor' },
+      notable.Didymos !== undefined && { anchors: [() => objPos(notable.Didymos)], title: '65803 Didymos', text: innerWidth < 500 ? '780 m across, with its moon Dimorphos.' : '780 m across, with its moon Dimorphos. The only asteroid system humans have deliberately pushed.', side: 'auto', kind: 'pha' },
+      notable.Didymos !== undefined && { anchors: [() => cat.positionAt(notable.Didymos, DART_JD)], title: 'DART impact, 26 Sep 2022', text: innerWidth < 500 ? '11 million km from Earth.' : 'Didymos was here, about 11 million km from Earth.', side: 'auto', kind: 'minor' },
     ].filter(Boolean),
   },
   explore: {
@@ -390,17 +390,21 @@ function layoutNotes(W, H, sun, reserved = []) {
     // Candidate boxes: push outward from the Sun first, so text lands on quieter ground.
     const cx = sun ? sun[0] : W / 2, cy = sun ? sun[1] : H / 2;
     const ox = main[0] >= cx ? 1 : -1, oy = main[1] >= cy ? 1 : -1;
-    const cands = [[ox, oy], [ox, -oy], [-ox, oy], [-ox, -oy]].map(([sx, sy]) => {
+    const dirs = [[ox, oy], [ox, -oy], [-ox, oy], [-ox, -oy]];
+    const cands = [30, 110, 180].flatMap((reach, far) => dirs.map(([sx, sy]) => {
       const x = sx > 0 ? main[0] + 46 : main[0] - 46 - bw;
-      const y = sy > 0 ? main[1] + 30 : main[1] - 30 - bh;
-      let score = overlap(x, y, bw, bh) * 4;
-      for (const p of placed) score += Math.max(0, Math.min(x + bw, p[0] + p[2]) - Math.max(x, p[0])) * Math.max(0, Math.min(y + bh, p[1] + p[3]) - Math.max(y, p[1])) * 6;
+      const y = sy > 0 ? main[1] + reach : main[1] - reach - bh;
+      let score = overlap(x, y, bw, bh) * 4 + far * 600; // a longer leader costs a little
+      placed.forEach((p, i) => {
+        const a = Math.max(0, Math.min(x + bw, p[0] + p[2]) - Math.max(x, p[0])) * Math.max(0, Math.min(y + bh, p[1] + p[3]) - Math.max(y, p[1]));
+        score += a * (i < reserved.length ? 60 : 6);
+      });
       if (x < 8 || y < 8 || x + bw > W - 8 || y + bh > H - 8) score += 1e6;
-      return { x, y, sx, sy, score };
-    });
+      return { x, y, sx, sy, far, score };
+    }));
     // keep the previous placement unless another one is clearly better (no flicker)
     let best = cands.reduce((a, b) => (b.score < a.score ? b : a));
-    const prev = n.place && cands.find((c) => c.sx === n.place.sx && c.sy === n.place.sy);
+    const prev = n.place && cands.find((c) => c.sx === n.place.sx && c.sy === n.place.sy && c.far === n.place.far);
     if (prev && prev.score <= best.score + 400) best = prev;
     n.place = best;
     const x = Math.max(8, Math.min(W - bw - 8, best.x)), y = Math.max(8, Math.min(H - bh - 8, best.y));
@@ -546,7 +550,7 @@ function frame(t) {
     const sp = b && b.sp;
     const box = b && b.box;
     let show = !!b && !noted.has(k) && fits(box) &&
-      ((k === 0 || k === 3) || !taken.some((r) => box[0] < r[0] + r[2] && box[0] + box[2] > r[0] && box[1] < r[1] + r[3] && box[1] + box[3] > r[1]));
+      !taken.some((r) => box[0] < r[0] + r[2] && box[0] + box[2] > r[0] && box[1] < r[1] + r[3] && box[1] + box[3] > r[1]);
     if (show) taken.push(box);
     el.style.display = show ? '' : 'none';
     el.classList.toggle('sel', k === 3 && !!ch.earth);
